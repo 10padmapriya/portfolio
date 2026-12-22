@@ -850,8 +850,8 @@
       </div>
       <div class="stat-divider"></div>
       <div class="hero-stat">
-        <div class="hero-stat-num">98.7%</div>
-        <div class="hero-stat-lbl">Churners caught · cost-tuned model</div>
+        <div class="hero-stat-num">14M</div>
+        <div class="hero-stat-lbl">Users in A/B test analysis</div>
       </div>
       <div class="stat-divider"></div>
       <div class="hero-stat">
@@ -891,8 +891,8 @@
             <div class="about-card-lbl">Sharpe ratio · 50-stock portfolio optimization</div>
           </div>
           <div class="about-card" style="margin-top:2px;">
-            <div class="about-card-num">$555K</div>
-            <div class="about-card-lbl">Net value on held-out data · cost-sensitive churn model</div>
+            <div class="about-card-num">150 LLMs</div>
+            <div class="about-card-lbl">Compared to find wrong MMLU answer keys</div>
           </div>
           <div class="about-card" style="margin-top:2px;">
             <div class="about-card-num">15%</div>
@@ -987,24 +987,98 @@
   <section class="section" id="projects">
     <p class="section-tag reveal">Projects</p>
     <h2 class="section-title reveal reveal-delay-1">Things I've <span class="italic">built.</span></h2>
-    <p class="section-lead reveal reveal-delay-2">Five projects spanning cost-sensitive ML, quant finance, customer analytics, computer vision, and LLM workflows. Numbers below come from re-running the code.</p>
+    <p class="section-lead reveal reveal-delay-2">Eight projects spanning LLM post-training and evaluation, causal inference, cost-sensitive ML, quant finance, customer analytics, and computer vision.</p>
     <div class="proj-list">
 
       <div class="proj-item reveal">
         <div>
           <div class="proj-num">001</div>
-          <div class="proj-title">Churn Prediction &amp; Business Impact Dashboard</div>
-          <div class="proj-highlight">↗ 98.7% recall · $555K net value</div>
+          <div class="proj-title">Step-Level Credit Assignment for GRPO</div>
+          <div class="proj-highlight">↗ 23.5% → 32.2% on longer problems</div>
         </div>
         <div>
-          <p class="proj-desc">Framed churn as a cost-sensitive problem: a missed churner costs $500 in lost lifetime value, a false alarm $20 in outreach. Tuned the decision threshold to that cost matrix, explained every prediction with SHAP, and served the model through a FastAPI backend and React dashboard with PSI drift monitoring and a 6-stage CI pipeline.</p>
+          <p class="proj-desc">Standard GRPO gives every token in an answer the same reward, even when some steps are wrong. With a teammate, I built verifiers that check each reasoning step and compared six ways of assigning credit on Qwen2.5-0.5B, with three seeds each. Step credit did not reliably help at the training length. It did help on longer problems, mostly because the model finished more answers. Rewarding recovery taught the model false corrections instead of real ones.</p>
           <div class="proj-metrics">
-            <div class="proj-metric"><div class="proj-metric-num">0.846</div><div class="proj-metric-lbl">Test ROC-AUC (5-fold CV 0.852)</div></div>
-            <div class="proj-metric"><div class="proj-metric-num">80% → 99%</div><div class="proj-metric-lbl">Recall after cost-tuned threshold</div></div>
-            <div class="proj-metric"><div class="proj-metric-num">369 / 374</div><div class="proj-metric-lbl">Churners caught on held-out set</div></div>
-            <div class="proj-metric"><div class="proj-metric-num">$555K</div><div class="proj-metric-lbl">Net business value, test set</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">23.5% → 32.2%</div><div class="proj-metric-lbl">12-step accuracy vs. outcome-only GRPO</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">14.8%</div><div class="proj-metric-lbl">False corrections when recovery was rewarded (3–4% for the other rules)</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">1,319</div><div class="proj-metric-lbl">GSM8K questions checked: no gain</div></div>
+          </div>
+          <div class="proj-tags">
+            <span class="ptag">PyTorch</span>
+            <span class="ptag">Hugging Face</span>
+            <span class="ptag">GRPO</span>
+            <span class="ptag">SFT</span>
+            <span class="ptag">Reward Design</span>
+            <span class="ptag">McNemar Tests</span>
+          </div>
+          <a href="https://github.com/10padmapriya/GRPO-Credit-assignment" target="_blank" rel="noopener" class="proj-link">View code on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-item reveal reveal-delay-1">
+        <div>
+          <div class="proj-num">002</div>
+          <div class="proj-title">Benchmark Cartography</div>
+          <div class="proj-highlight">↗ 19x better than chance at finding wrong answer keys</div>
+        </div>
+        <div>
+          <p class="proj-desc">LLM leaderboards rank models on benchmarks whose answer keys are partly wrong. With a teammate, I used the answers of 150 public LLMs on all 14,042 MMLU questions to flag keys that are likely wrong, then checked the flags against human-reviewed labels. An interactive D3 tool links a data map, a question inspector and a leaderboard, so you can trace a suspicious region to one question and see its effect on rankings.</p>
+          <div class="proj-metrics">
+            <div class="proj-metric"><div class="proj-metric-num">150</div><div class="proj-metric-lbl">Public LLMs compared</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">0.355</div><div class="proj-metric-lbl">AUPRC for wrong keys (item response theory baseline: 0.211)</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">87%</div><div class="proj-metric-lbl">Matched the human fix when top models agreed on another answer</div></div>
+          </div>
+          <div class="proj-tags">
+            <span class="ptag">Python</span>
+            <span class="ptag">D3.js</span>
+            <span class="ptag">Item Response Theory</span>
+            <span class="ptag">LLM Evaluation</span>
+            <span class="ptag">Data Visualization</span>
+          </div>
+          <a href="https://armansam17.github.io/Benchmark-Cartography/" target="_blank" rel="noopener" class="proj-link" style="margin-right:24px;">Open the interactive tool →</a>
+          <a href="https://github.com/ArmanSam17/Benchmark-Cartography" target="_blank" rel="noopener" class="proj-link">View code on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-item reveal reveal-delay-2">
+        <div>
+          <div class="proj-num">003</div>
+          <div class="proj-title">Ad Incrementality A/B Test</div>
+          <div class="proj-highlight">↗ 27.1% more visits across 14M users</div>
+        </div>
+        <div>
+          <p class="proj-desc">Measured whether showing ads caused more visits and conversions in Criteo's randomized test. Adjusting for user features cut the visit lift from 1.03 to 0.70 points, which I traced to small imbalances the usual balance check misses. I also showed that comparing people who saw an ad with people who did not overstates the effect 37 times.</p>
+          <div class="proj-metrics">
+            <div class="proj-metric"><div class="proj-metric-num">27.1%</div><div class="proj-metric-lbl">Visit lift (95% CI 26.2 to 28.0%)</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">59.4%</div><div class="proj-metric-lbl">Conversion lift (95% CI 54.4 to 64.7%)</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">37x</div><div class="proj-metric-lbl">Overstatement from the naive comparison</div></div>
+          </div>
+          <div class="proj-tags">
+            <span class="ptag">DuckDB SQL</span>
+            <span class="ptag">Causal Inference</span>
+            <span class="ptag">CUPED</span>
+            <span class="ptag">Power Analysis</span>
+            <span class="ptag">SciPy</span>
+          </div>
+          <a href="https://github.com/10padmapriya/criteo-causal-uplift" target="_blank" rel="noopener" class="proj-link">View code on GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-item reveal">
+        <div>
+          <div class="proj-num">004</div>
+          <div class="proj-title">Churn Prediction &amp; Business Impact Dashboard</div>
+          <div class="proj-highlight">↗ Half of all churners in the top 20% of customers</div>
+        </div>
+        <div>
+          <p class="proj-desc">Framed churn as a cost-sensitive problem: a missed churner costs $500 in lost lifetime value, a false alarm $20 in outreach. Calibrated the probabilities, tuned the decision threshold to that cost matrix, and measured the value of ranking customers when outreach is limited. Explained every prediction with SHAP, and served the model through a FastAPI backend and React dashboard with PSI drift monitoring and a 6-stage CI pipeline.</p>
+          <div class="proj-metrics">
+            <div class="proj-metric"><div class="proj-metric-num">0.846</div><div class="proj-metric-lbl">Test ROC-AUC (5-fold CV 0.847)</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">50.8%</div><div class="proj-metric-lbl">Churners caught by contacting the top 20%</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">2.55x</div><div class="proj-metric-lbl">Lift over random targeting, top 20%</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">0.165 → 0.136</div><div class="proj-metric-lbl">Brier score after calibration</div></div>
             <div class="proj-metric"><div class="proj-metric-num">~2 ms</div><div class="proj-metric-lbl">Per-prediction API latency</div></div>
-            <div class="proj-metric"><div class="proj-metric-num">58</div><div class="proj-metric-lbl">Automated tests passing</div></div>
+            <div class="proj-metric"><div class="proj-metric-num">92</div><div class="proj-metric-lbl">Automated tests passing</div></div>
           </div>
           <div class="proj-tags">
             <span class="ptag">Scikit-learn</span>
@@ -1021,7 +1095,7 @@
 
       <div class="proj-item reveal reveal-delay-1">
         <div>
-          <div class="proj-num">002</div>
+          <div class="proj-num">005</div>
           <div class="proj-title">Risk-Constrained Portfolio Optimization</div>
           <div class="proj-highlight">↗ 4.43 Sharpe ratio · 50-stock universe</div>
         </div>
@@ -1044,7 +1118,7 @@
 
       <div class="proj-item reveal reveal-delay-2">
         <div>
-          <div class="proj-num">003</div>
+          <div class="proj-num">006</div>
           <div class="proj-title">Customer Segmentation &amp; Pricing Strategy</div>
           <div class="proj-highlight">↗ 1.07M transactions · 5,862 customers</div>
         </div>
@@ -1072,7 +1146,7 @@
 
       <div class="proj-item reveal reveal-delay-3">
         <div>
-          <div class="proj-num">004</div>
+          <div class="proj-num">007</div>
           <div class="proj-title">Diabetic Retinopathy Detection</div>
           <div class="proj-highlight">↗ 0.904 quadratic weighted kappa</div>
         </div>
@@ -1096,7 +1170,7 @@
 
       <div class="proj-item reveal reveal-delay-4">
         <div>
-          <div class="proj-num">005</div>
+          <div class="proj-num">008</div>
           <div class="proj-title">LLM Self-Training from Prompts</div>
           <div class="proj-highlight">↗ 93% judge acceptance · MLflow-tracked</div>
         </div>
